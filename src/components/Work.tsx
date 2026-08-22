@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 import BrowserWindow from "./BrowserWindow";
 import MiniSite from "./MiniSite";
@@ -9,15 +9,15 @@ const themes = ["business", "product", "personal"] as const;
 
 export default function Work() {
   return (
-    <section id="work" className="section-py bg-surface/40">
-      <div className="container-px max-w-7xl mx-auto flex flex-col gap-14">
+    <section id="work" className="section-py border-y border-border/60 bg-surface/30">
+      <div className="container-px mx-auto flex max-w-7xl flex-col gap-14">
         <SectionHeading
           eyebrow="My Work"
           title="Things I've Built"
           description="Projects I've created to explore design and code — not client work, just proof I can build."
         />
 
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="flex flex-col">
           {projects.map((project, i) => (
             <motion.a
               key={project.id}
@@ -26,41 +26,33 @@ export default function Work() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="group flex flex-col gap-4 rounded-lg"
+              className="group grid gap-6 border-t border-border/70 py-8 md:grid-cols-[minmax(15rem,0.7fr)_minmax(0,1fr)] md:items-center md:gap-12 md:py-12"
             >
               <BrowserWindow
                 url={`${project.id}.dev`}
-                className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:shadow-glow"
+                className="overflow-hidden transition-transform duration-500 group-hover:-translate-y-1 group-hover:shadow-glow"
               >
-                <div className="h-48">
+                <div className="h-48 sm:h-56">
                   <MiniSite theme={themes[i % themes.length]} />
                 </div>
               </BrowserWindow>
 
-              <div className="flex flex-col gap-2 px-1">
-                <h3 className="font-display font-semibold text-lg">
+              <div className="flex flex-col gap-4">
+                <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.16em] text-text-muted">
+                  <span>0{i + 1} / Selected work</span>
+                  <ArrowUpRight size={16} className="text-accent transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
+                </div>
+                <h3 className="font-display text-2xl font-medium tracking-tight sm:text-4xl">
                   {project.name}
                 </h3>
-                <p className="text-text-secondary text-sm leading-relaxed">
+                <p className="max-w-lg text-text-secondary leading-relaxed">
                   {project.description}
                 </p>
-                <div className="flex flex-wrap gap-1.5 pt-1">
+                <div className="flex flex-wrap gap-x-4 gap-y-2 pt-1 font-mono text-[11px] uppercase tracking-[0.12em] text-text-muted">
                   {project.technologies.map((t) => (
-                    <span
-                      key={t}
-                      className="font-mono text-[11px] px-2 py-1 rounded-full bg-elevated border border-border text-text-muted"
-                    >
-                      {t}
-                    </span>
+                    <span key={t}>{t}</span>
                   ))}
                 </div>
-                <span className="inline-flex items-center gap-1.5 text-accent text-sm font-medium pt-2">
-                  {project.url ? "View Project" : "View Case Study"}
-                  <ArrowRight
-                    size={14}
-                    className="transition-transform duration-200 group-hover:translate-x-1"
-                  />
-                </span>
               </div>
             </motion.a>
           ))}

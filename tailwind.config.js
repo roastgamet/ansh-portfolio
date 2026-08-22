@@ -4,18 +4,18 @@ export default {
   theme: {
     extend: {
       colors: {
-        bg: "#0A0A0F",
-        surface: "#121218",
-        elevated: "#17171F",
-        border: "#232329",
+        bg: "#100F0D",
+        surface: "#171613",
+        elevated: "#201E1A",
+        border: "#2B2924",
         text: {
-          primary: "#F2F1EE",
-          secondary: "#A8A7AF",
-          muted: "#6E6D76",
+          primary: "#F1EDE5",
+          secondary: "#AAA49A",
+          muted: "#716C63",
         },
         accent: {
-          DEFAULT: "#7C5CFF",
-          hover: "#9075FF",
+          DEFAULT: "#E9785D",
+          hover: "#F18A70",
         },
         success: "#4ADE80",
         error: "#F87171",

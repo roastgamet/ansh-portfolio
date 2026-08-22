@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 import BrowserWindow from "./BrowserWindow";
 import MiniSite from "./MiniSite";
@@ -14,169 +14,142 @@ const themeByCategory: Record<string, "business" | "product" | "personal" | "res
   Sports: "fitness",
 };
 
-function DemoTag({ label }: { label: string }) {
-  return (
-    <span className="font-mono text-[11px] px-2 py-1 rounded-full bg-elevated border border-border text-text-muted">
-      {label}
-    </span>
-  );
-}
+const accentByCategory: Record<DemoCategory, string> = {
+  Automotive: "text-red-300",
+  Sports: "text-lime-300",
+  Restaurant: "text-orange-200",
+  Technology: "text-sky-300",
+};
 
-function DemoLink({ url }: { url: string }) {
-  return (
-    <a
-      href={url}
-      className="group/link inline-flex items-center gap-1.5 text-accent text-sm font-medium"
-    >
-      View Demo
-      <ArrowRight size={14} className="transition-transform duration-200 group-hover/link:translate-x-1" />
-    </a>
-  );
+function DemoTag({ label }: { label: string }) {
+  return <span>{label}</span>;
 }
 
 export default function DemoWebsites() {
   const [filter, setFilter] = useState<DemoCategory | "All">("All");
-
-  const featured = demos.find((d) => d.featured) ?? demos[0];
-  const filteredDemos = filter === "All" ? demos : demos.filter((d) => d.category === filter);
-  const rest = useMemo(
-    () => filter === "All" ? filteredDemos.filter((d) => d.id !== featured.id) : filteredDemos,
-    [filter, filteredDemos, featured.id]
+  const featured = demos.find((demo) => demo.featured) ?? demos[0];
+  const visibleDemos = useMemo(
+    () => filter === "All" ? demos : demos.filter((demo) => demo.category === filter),
+    [filter],
   );
 
   return (
     <section id="demos" className="section-py">
-      <div className="container-px max-w-7xl mx-auto flex flex-col gap-14">
-        <SectionHeading
-          eyebrow="Demo Websites"
-          title="Want to see what I can build?"
-          description="Explore some website concepts I've created to show different styles, industries, and possibilities. These are demos, not client work."
-        />
+      <div className="container-px mx-auto flex max-w-7xl flex-col gap-14">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <SectionHeading
+            eyebrow="Demo Websites"
+            title="Four directions, one craft."
+            description="A set of original concepts exploring how identity, motion, and interaction change with the project."
+          />
+          <span className="hidden max-w-[12rem] pb-1 text-right font-mono text-[10px] uppercase leading-relaxed tracking-[0.18em] text-text-muted lg:block">
+            Scroll through the index
+            <br />
+            Open what catches you
+          </span>
+        </div>
 
-        {/* Featured demo */}
-        {filter === "All" && <div className="grid lg:grid-cols-2 gap-8 items-center rounded-xl border border-border bg-surface p-6 sm:p-8">
-          <BrowserWindow url={featured.url} className="shadow-glow">
-            <div className="h-64 sm:h-80">
-              <MiniSite theme={themeByCategory[featured.category]} />
-            </div>
-          </BrowserWindow>
-
-          <div className="flex flex-col gap-4">
-            <span className="font-mono text-xs tracking-widest uppercase text-accent">
-              Featured Demo
-            </span>
-            <h3 className="text-2xl sm:text-3xl font-display font-semibold">
-              {featured.name}
-            </h3>
-            <p className="text-text-secondary leading-relaxed">
-              {featured.description}
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {featured.technologies.map((t) => (
-                <DemoTag key={t} label={t} />
-              ))}
-            </div>
-            <div className="pt-2">
-              <Button href={featured.url} variant="primary" showArrow>
-                View Full Demo
-              </Button>
-            </div>
-          </div>
-        </div>}
-
-        {/* Filters */}
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter demos by category">
-          {demoCategories.map((cat) => (
+        <div className="flex flex-wrap gap-x-6 border-b border-border/70" role="group" aria-label="Filter demos by category">
+          {demoCategories.map((category) => (
             <button
-              key={cat}
-              onClick={() => setFilter(cat)}
-              aria-pressed={filter === cat}
-              className={`font-mono text-xs px-4 py-2 rounded-full border transition-colors duration-200 ${
-                filter === cat
-                  ? "bg-accent border-accent text-white"
-                  : "border-border text-text-secondary hover:text-text-primary hover:border-accent/40"
+              key={category}
+              onClick={() => setFilter(category)}
+              aria-pressed={filter === category}
+              className={`border-b-2 py-3 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors duration-200 ${
+                filter === category
+                  ? "border-accent text-text-primary"
+                  : "border-transparent text-text-muted hover:text-text-primary"
               }`}
             >
-              {cat}
+              {category}
             </button>
           ))}
         </div>
 
-        {/* Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <AnimatePresence mode="popLayout">
-            {rest.map((demo) => (
-              <motion.div
-                key={demo.id}
-                layout
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.3 }}
-                className="group flex flex-col gap-4"
-              >
-                <BrowserWindow
-                  url={demo.url}
-                  className="transition-all duration-300 group-hover:-translate-y-1 group-hover:border-accent/40 group-hover:shadow-glow"
-                >
-                  <div className="h-40 relative">
-                    <MiniSite theme={themeByCategory[demo.category]} />
-                    <div className="absolute inset-0 bg-bg/0 group-hover:bg-bg/10 transition-colors duration-300 flex items-center justify-center">
-                      <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 font-mono text-[11px] text-white/90 flex items-center gap-1.5 bg-black/40 rounded-full px-3 py-1.5">
-                        <ExternalLink size={12} /> Open Demo
-                      </span>
-                    </div>
+        <AnimatePresence mode="wait">
+          {filter === "All" && (
+            <motion.a
+              key="featured"
+              href={featured.url}
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -18 }}
+              transition={{ duration: 0.45, ease: "easeOut" }}
+              className="group grid overflow-hidden border border-border/80 bg-surface/70 lg:grid-cols-[minmax(0,1.28fr)_minmax(18rem,0.72fr)]"
+            >
+              <div className="relative min-h-[18rem] overflow-hidden border-b border-border/70 p-4 sm:p-7 lg:border-b-0 lg:border-r">
+                <div className="absolute left-7 top-7 z-10 font-mono text-[10px] uppercase tracking-[0.18em] text-white/60 sm:left-10 sm:top-10">
+                  Featured / 01
+                </div>
+                <BrowserWindow url={featured.url} className="h-full transition-transform duration-700 group-hover:scale-[1.015]">
+                  <div className="h-64 sm:h-80 lg:h-[27rem]">
+                    <MiniSite theme={themeByCategory[featured.category]} />
                   </div>
                 </BrowserWindow>
-
-                <div className="flex flex-col gap-2 px-1">
-                  <div className="flex items-center justify-between">
-                    <h3 className="font-display font-semibold text-base">
-                      {demo.name}
-                    </h3>
-                    <span className="font-mono text-[11px] text-text-muted">
-                      {demo.category}
-                    </span>
-                  </div>
-                  <p className="text-text-secondary text-sm leading-relaxed">
-                    {demo.description}
+              </div>
+              <div className="flex flex-col justify-between gap-10 p-7 sm:p-10 lg:p-12">
+                <div className="flex flex-col gap-5">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
+                    {featured.category} / Interactive concept
+                  </span>
+                  <h3 className="max-w-sm font-display text-4xl font-medium leading-[0.95] tracking-[-0.05em] sm:text-5xl">
+                    {featured.name}
+                  </h3>
+                  <p className="max-w-sm leading-relaxed text-text-secondary">
+                    {featured.description}
                   </p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {demo.technologies.map((t) => (
-                      <DemoTag key={t} label={t} />
-                    ))}
-                  </div>
-                  <div className="pt-1">
-                    <DemoLink url={demo.url} />
-                  </div>
                 </div>
-              </motion.div>
-            ))}
-          </AnimatePresence>
+                <div className="flex items-end justify-between gap-5 border-t border-border/70 pt-5">
+                  <div className={`flex flex-wrap gap-x-4 gap-y-2 font-mono text-[10px] uppercase tracking-[0.12em] ${accentByCategory[featured.category]}`}>
+                    {featured.technologies.map((technology) => <DemoTag key={technology} label={technology} />)}
+                  </div>
+                  <ArrowUpRight size={22} className="shrink-0 text-accent transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
+                </div>
+              </div>
+            </motion.a>
+          )}
+        </AnimatePresence>
+
+        <div className="flex flex-col border-t border-border/70">
+          {visibleDemos.filter((demo) => filter !== "All" || demo.id !== featured.id).map((demo, index) => (
+            <motion.a
+              key={demo.id}
+              href={demo.url}
+              layout
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, delay: index * 0.05 }}
+              className="group grid gap-6 border-b border-border/70 py-7 md:grid-cols-[4rem_minmax(12rem,0.8fr)_minmax(0,1.2fr)_auto] md:items-center md:gap-8 md:py-8"
+            >
+              <span className="font-mono text-xs text-text-muted">0{demos.indexOf(demo) + 1}</span>
+              <div>
+                <h3 className="font-display text-2xl font-medium tracking-tight">{demo.name}</h3>
+                <span className={`font-mono text-[10px] uppercase tracking-[0.15em] ${accentByCategory[demo.category]}`}>
+                  {demo.category}
+                </span>
+              </div>
+              <p className="max-w-xl text-sm leading-relaxed text-text-secondary">{demo.description}</p>
+              <div className="flex items-center justify-between gap-6 md:justify-end">
+                <div className="hidden gap-3 font-mono text-[10px] uppercase tracking-[0.1em] text-text-muted lg:flex">
+                  {demo.technologies.map((technology) => <DemoTag key={technology} label={technology} />)}
+                </div>
+                <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-text-primary">
+                  Open demo
+                  <ExternalLink size={14} className="text-accent transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </span>
+              </div>
+            </motion.a>
+          ))}
         </div>
 
-        {rest.length === 0 && (
-          <p className="text-text-muted text-center py-8">
-            No demos in this category yet.
-          </p>
-        )}
+        {visibleDemos.length === 0 && <p className="py-8 text-center text-text-muted">No demos in this category yet.</p>}
 
-        {/* CTA */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-6 rounded-xl border border-border bg-surface p-8">
-          <div className="flex flex-col gap-1 text-center sm:text-left">
-            <h3 className="font-display font-semibold text-xl">
-              Like what you see?
-            </h3>
-            <p className="text-text-secondary text-sm">
-              These are just examples. I can create something specifically for
-              your business, brand, or idea.
-            </p>
+        <div className="flex flex-col items-start justify-between gap-6 border-t border-border/70 pt-8 sm:flex-row sm:items-center">
+          <div>
+            <h3 className="font-display text-2xl font-medium tracking-tight">Like what you see?</h3>
+            <p className="mt-1 text-sm text-text-secondary">I can create something specific to your business, brand, or idea.</p>
           </div>
-          <div className="flex gap-3 shrink-0">
-            <Button href="#contact" variant="primary" showArrow>
-              Let's Build Yours
-            </Button>
-          </div>
+          <Button href="#contact" variant="primary" showArrow>Let's Build Yours</Button>
         </div>
       </div>
     </section>

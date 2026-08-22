@@ -29,16 +29,17 @@ export default function Navbar() {
       }`}
     >
       <nav className="container-px max-w-7xl mx-auto flex items-center justify-between h-16 sm:h-[72px]">
-        <a href="#home" className="font-display font-semibold text-lg tracking-tight">
+        <a href="#home" className="group flex items-center gap-3 font-display text-lg font-semibold tracking-tight">
+          <span className="h-2 w-2 rounded-full bg-accent transition-transform duration-300 group-hover:scale-150" />
           {SITE_NAME}
         </a>
 
-        <ul className="hidden md:flex items-center gap-8">
+        <ul className="hidden items-center gap-7 md:flex">
           {links.map((l) => (
             <li key={l.href}>
               <a
                 href={l.href}
-                className="text-sm text-text-secondary hover:text-text-primary transition-colors"
+                className="font-mono text-[11px] uppercase tracking-[0.12em] text-text-muted transition-colors hover:text-text-primary"
               >
                 {l.label}
               </a>
