@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import App from "./App";
 import DemoRoutes from "./DemoRoutes";
 import LoadingScreen from "./components/LoadingScreen";
+import { LocalizationProvider, useLocalization } from "./i18n";
 
 const isPortfolioHomepage = window.location.pathname === "/";
 
@@ -27,10 +28,19 @@ export default function AppEntry() {
   }, [showIntro]);
 
   return (
+    <LocalizationProvider>
+      <LocalizedApp homepage={isPortfolioHomepage} showIntro={showIntro} onIntroComplete={() => setShowIntro(false)} />
+    </LocalizationProvider>
+  );
+}
+
+function LocalizedApp({ homepage, showIntro, onIntroComplete }: { homepage: boolean; showIntro: boolean; onIntroComplete: () => void }) {
+  const { t } = useLocalization();
+  return (
     <>
-      {isPortfolioHomepage && <a className="skip-link" href="#main-content">Skip to content</a>}
-      {isPortfolioHomepage ? <App /> : <DemoRoutes />}
-      {showIntro && <LoadingScreen onComplete={() => setShowIntro(false)} />}
+      {homepage && <a className="skip-link" href="#main-content">{t("skip")}</a>}
+      {homepage ? <App /> : <DemoRoutes />}
+      {showIntro && <LoadingScreen onComplete={onIntroComplete} />}
     </>
   );
 }
