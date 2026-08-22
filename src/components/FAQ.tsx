@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import SectionHeading from "./SectionHeading";
+import { formatPrice, STARTING_PRICE } from "../lib/site";
 
 const faqs = [
   {
@@ -10,7 +11,7 @@ const faqs = [
   },
   {
     q: "How much does a website cost?",
-    a: "It depends on what you need. Simple sites start around ₹8,000, more custom builds start around ₹25,000. I'll always confirm a price with you before starting anything.",
+    a: `Projects start at ${formatPrice(STARTING_PRICE)}, with final pricing negotiated based on scope and requirements.`,
   },
   {
     q: "How long will my website take?",

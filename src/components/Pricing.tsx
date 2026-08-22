@@ -1,107 +1,34 @@
 import { motion } from "framer-motion";
-import { Check } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 import Button from "./Button";
-
-const tiers = [
-  {
-    name: "Starter Website",
-    price: "₹8,000",
-    note: "Starting at",
-    features: [
-      "Simple personal websites",
-      "Small businesses",
-      "Basic landing pages",
-    ],
-    cta: "Tell me your idea",
-  },
-  {
-    name: "Custom Website",
-    price: "₹25,000",
-    note: "Starting at",
-    features: [
-      "Multi-page websites",
-      "More advanced designs",
-      "Animations",
-      "Custom sections",
-    ],
-    cta: "Tell me your idea",
-    highlight: true,
-  },
-  {
-    name: "Have Something Different?",
-    price: null,
-    note: null,
-    features: [],
-    cta: "Tell me what you need",
-  },
-];
+import { formatPrice, STARTING_PRICE } from "../lib/site";
 
 export default function Pricing() {
   return (
     <section className="section-py bg-surface/40">
       <div className="container-px max-w-7xl mx-auto flex flex-col gap-14">
-        <SectionHeading eyebrow="Pricing" title="Simple Starting Prices" />
+        <SectionHeading eyebrow="Pricing" title="A clear place to start" />
 
-        <div className="grid md:grid-cols-3 gap-6">
-          {tiers.map((tier, i) => (
-            <motion.div
-              key={tier.name}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.5, delay: i * 0.08 }}
-              className={`flex flex-col gap-6 p-8 rounded-lg border ${
-                tier.highlight
-                  ? "border-accent bg-accent/5 shadow-glow"
-                  : "border-border bg-surface"
-              }`}
-            >
-              <h3 className="font-display font-semibold text-xl">{tier.name}</h3>
-
-              {tier.price ? (
-                <div className="flex flex-col gap-1">
-                  <span className="text-xs text-text-muted">{tier.note}</span>
-                  <span className="text-3xl font-display font-semibold">
-                    {tier.price}
-                  </span>
-                </div>
-              ) : (
-                <p className="text-text-secondary text-sm leading-relaxed">
-                  Every project is different — let's talk about what you need
-                  and I'll figure out the right approach.
-                </p>
-              )}
-
-              {tier.features.length > 0 && (
-                <ul className="flex flex-col gap-2.5">
-                  {tier.features.map((f) => (
-                    <li key={f} className="flex items-center gap-2.5 text-sm text-text-secondary">
-                      <Check size={15} className="text-accent shrink-0" />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-              )}
-
-              <div className="mt-auto pt-2">
-                <Button
-                  href="#contact"
-                  variant={tier.highlight ? "primary" : "secondary"}
-                  showArrow
-                  className="w-full"
-                >
-                  {tier.cta}
-                </Button>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
-        <p className="text-center text-text-muted text-sm">
-          Every project is different, so I'll confirm the final price before
-          starting.
-        </p>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.5 }}
+          className="grid gap-8 rounded-lg border border-accent bg-accent/5 p-8 shadow-glow md:grid-cols-[1fr_auto] md:items-end md:p-10"
+        >
+          <div className="flex flex-col gap-4">
+            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">Starting point</span>
+            <h3 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+              Websites starting at <span className="tabular-nums">{formatPrice(STARTING_PRICE)}</span>
+            </h3>
+            <p className="max-w-xl text-sm leading-relaxed text-text-secondary">
+              Every project is different. Final pricing is negotiable based on scope, functionality, complexity, and timeline.
+            </p>
+          </div>
+          <Button href="#contact" variant="primary" showArrow className="w-full md:w-fit">
+            Tell me your idea
+          </Button>
+        </motion.div>
       </div>
     </section>
   );

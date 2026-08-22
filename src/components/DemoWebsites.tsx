@@ -27,10 +27,14 @@ function DemoTag({ label }: { label: string }) {
 
 export default function DemoWebsites() {
   const [filter, setFilter] = useState<DemoCategory | "All">("All");
+  const [showAll, setShowAll] = useState(false);
   const featured = demos.find((demo) => demo.featured) ?? demos[0];
   const visibleDemos = useMemo(
-    () => filter === "All" ? demos : demos.filter((demo) => demo.category === filter),
-    [filter],
+    () => {
+      const filtered = filter === "All" ? demos : demos.filter((demo) => demo.category === filter);
+      return showAll || filter !== "All" ? filtered : filtered.slice(0, 2);
+    },
+    [filter, showAll],
   );
 
   return (
@@ -53,7 +57,10 @@ export default function DemoWebsites() {
           {demoCategories.map((category) => (
             <button
               key={category}
-              onClick={() => setFilter(category)}
+              onClick={() => {
+                setFilter(category);
+                if (category !== "All") setShowAll(true);
+              }}
               aria-pressed={filter === category}
               className={`border-b-2 py-3 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors duration-200 ${
                 filter === category
@@ -143,6 +150,17 @@ export default function DemoWebsites() {
         </div>
 
         {visibleDemos.length === 0 && <p className="py-8 text-center text-text-muted">No demos in this category yet.</p>}
+
+        {filter === "All" && !showAll && demos.length > visibleDemos.length && (
+          <button
+            type="button"
+            onClick={() => setShowAll(true)}
+            className="group self-start border-b border-accent pb-2 font-mono text-[11px] uppercase tracking-[0.14em] text-text-primary transition-colors hover:text-accent"
+          >
+            View all projects
+            <ArrowUpRight size={14} className="ml-2 inline transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </button>
+        )}
 
         <div className="flex flex-col items-start justify-between gap-6 border-t border-border/70 pt-8 sm:flex-row sm:items-center">
           <div>

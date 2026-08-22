@@ -200,9 +200,9 @@ export default function Contact() {
 
               <div className="flex flex-col gap-2">
                 <label htmlFor="budget" className="text-sm text-text-secondary">
-                  Approximate budget
+                    Budget (optional)
                 </label>
-                <input id="budget" name="budget" type="text" className={fieldBase} placeholder="e.g. ₹10,000 – ₹20,000" />
+                  <input id="budget" name="budget" type="text" className={fieldBase} placeholder="Optional — a range is fine" />
               </div>
 
               <div className="flex flex-col gap-2">

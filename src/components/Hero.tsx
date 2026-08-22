@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import Button from "./Button";
 import BrowserWindow from "./BrowserWindow";
 import MiniSite from "./MiniSite";
+import { AVAILABLE } from "../lib/site";
 
 export default function Hero() {
   return (
@@ -20,7 +21,9 @@ export default function Hero() {
         >
           <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-text-muted">
             <span className="h-px w-10 bg-accent" />
-            Available for select projects / 2026
+            {AVAILABLE
+              ? "Currently taking on new projects"
+              : "Currently unavailable for new projects"}
           </div>
 
           <h1 className="max-w-4xl font-display text-[clamp(3.5rem,8vw,8.8rem)] font-medium leading-[0.88] tracking-[-0.07em] text-text-primary">
