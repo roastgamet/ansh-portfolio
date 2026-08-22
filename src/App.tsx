@@ -16,7 +16,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-bg">
       <Navbar />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <Hero />
         <Work />
         <DemoWebsites />

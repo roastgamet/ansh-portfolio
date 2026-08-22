@@ -129,6 +129,7 @@ export default function Contact() {
           {isDone ? (
             <div
               role="status"
+              aria-live="polite"
               className={`flex flex-col items-center justify-center gap-4 text-center rounded-lg border p-10 h-full ${
                 status === "success"
                   ? "border-success/30 bg-success/5"
@@ -139,8 +140,8 @@ export default function Contact() {
                 <>
                   <CheckCircle2 size={36} className="text-success" />
                   <div>
-                    <h3 className="font-display font-semibold text-lg mb-1">
-                      Message copied ✓
+                      <h3 className="font-display font-semibold text-lg mb-1">
+                        Message copied
                     </h3>
                     <p className="text-text-secondary text-sm">
                       Opening Instagram… paste your message into the DM and
@@ -233,6 +234,9 @@ export default function Contact() {
                   "Send to Instagram"
                 )}
               </Button>
+              <p className="sr-only" aria-live="polite">
+                {status === "loading" ? "Preparing your message." : ""}
+              </p>
             </form>
           )}
         </motion.div>
