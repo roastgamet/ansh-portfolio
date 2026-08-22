@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 import { useLocalization } from "../i18n";
+import { STARTING_PRICE } from "../lib/site";
 
 const faqKeys = [
   ["faq1q", "faq1a"], ["faq2q", "faq2a"], ["faq3q", "faq3a"],
@@ -14,7 +15,7 @@ export default function FAQ() {
   const [open, setOpen] = useState<number | null>(0);
   const faqs = faqKeys.map(([question, answer]) => ({
     q: t(question),
-    a: t(answer, { price: formatPrice(30000) }),
+    a: t(answer, { price: formatPrice(STARTING_PRICE) }),
   }));
 
   return (
