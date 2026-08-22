@@ -89,9 +89,9 @@ function DashboardMock() {
             ))}
           </div>
           <div className="grid grid-cols-3 gap-3">
-            {[["Active runs", "128"], ["Success rate", "99.2%"], ["Avg. latency", "84ms"]].map(([label, val]) => (
+            {[["activeRuns", "128"], ["successRate", "99.2%"], ["latency", "84ms"]].map(([label, val]) => (
               <div key={label} className="rounded-lg bg-white/[0.03] p-3">
-                <div className="text-[11px] font-body text-white/35">{label}</div>
+                <div className="text-[11px] font-body text-white/35">{text(label)}</div>
                 <div className="text-lg font-display text-white mt-1">{val}</div>
               </div>
             ))}
