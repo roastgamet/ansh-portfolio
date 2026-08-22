@@ -176,13 +176,13 @@ export default function Contact() {
                   <label htmlFor="name" className="text-sm text-text-secondary">
                     {t("name")}
                   </label>
-                  <input id="name" name="name" type="text" required className={fieldBase} placeholder="Your name" />
+                  <input id="name" name="name" type="text" required className={fieldBase} placeholder={t("namePlaceholder")} />
                 </div>
                 <div className="flex flex-col gap-2">
                   <label htmlFor="email" className="text-sm text-text-secondary">
                     {t("email")}
                   </label>
-                  <input id="email" name="email" type="email" required className={fieldBase} placeholder="you@email.com" />
+                  <input id="email" name="email" type="email" required className={fieldBase} placeholder={t("emailPlaceholder")} />
                 </div>
               </div>
 

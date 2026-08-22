@@ -1,4 +1,6 @@
 import { useState, useEffect, useRef } from "react";
+import { useLocalization } from "../i18n";
+import { demoT } from "../i18n/demos";
 
 const HERO_IMG =
   "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?fm=jpg&q=80&w=2200&auto=format&fit=crop";
@@ -10,14 +12,14 @@ const TRAINER_2 =
   "https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?fm=jpg&q=80&w=900&auto=format&fit=crop";
 
 const PROGRAMS = [
-  { name: "Strength", tag: "4x / week", desc: "Barbell-first programming built around the big lifts and progressive overload." },
-  { name: "Conditioning", tag: "3x / week", desc: "Interval-based sessions that build engine without wrecking recovery." },
-  { name: "Hybrid", tag: "5x / week", desc: "Strength and conditioning blended across the week for athletes who want both." },
+  { key: "fitnessProgram1", tag: "4x / week", desc: "strengthDesc" },
+  { key: "fitnessProgram2", tag: "3x / week", desc: "conditioningDesc" },
+  { key: "fitnessProgram3", tag: "5x / week", desc: "hybridDesc" },
 ];
 
 const TRAINERS = [
-  { name: "Marcus Ade", role: "Strength Coach", img: TRAINER_1 },
-  { name: "Priya Nair", role: "Conditioning Coach", img: TRAINER_2 },
+  { name: "Marcus Ade", role: "strengthCoach", img: TRAINER_1 },
+  { name: "Priya Nair", role: "conditioningCoach", img: TRAINER_2 },
 ];
 
 const SCHEDULE = [
@@ -63,6 +65,7 @@ function Reveal({ children, className = "", delay = 0 }) {
 }
 
 export default function FitnessAcademy() {
+  const { language } = useLocalization();
   const [scrolled, setScrolled] = useState(false);
   const [activeProgram, setActiveProgram] = useState(0);
 
@@ -88,34 +91,34 @@ export default function FitnessAcademy() {
             FORGE <span className="text-[#d4ff3f]">ACADEMY</span>
           </span>
           <div className="hidden md:flex items-center gap-8 text-xs tracking-[0.15em] text-white/60 uppercase font-semibold">
-            <span>Programs</span>
-            <span>Coaches</span>
-            <span>Schedule</span>
+            <span>{demoT(language, "programs")}</span>
+            <span>{demoT(language, "coaches")}</span>
+            <span>{demoT(language, "schedule")}</span>
           </div>
           <button className="font-body text-xs tracking-[0.1em] uppercase font-bold bg-[#d4ff3f] text-[#0d0e0c] px-5 py-2.5 hover:bg-white transition-colors">
-            Join Now
+            {demoT(language, "joinNow")}
           </button>
         </div>
       </nav>
 
       {/* HERO */}
       <section className="relative h-[100svh] w-full overflow-hidden">
-        <img src={HERO_IMG} alt="Athlete lifting a barbell mid-rep" className="absolute inset-0 w-full h-full object-cover object-[center_30%]" />
+        <img src={HERO_IMG} alt={demoT(language, "fitnessHeroAlt")} className="absolute inset-0 w-full h-full object-cover object-[center_30%]" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0d0e0c] via-[#0d0e0c]/50 to-[#0d0e0c]/20" />
         <div className="relative z-10 h-full max-w-7xl mx-auto px-6 flex flex-col justify-end pb-24">
-          <p className="font-body text-xs tracking-[0.35em] text-[#d4ff3f] mb-4 uppercase font-bold">No shortcuts</p>
+          <p className="font-body text-xs tracking-[0.35em] text-[#d4ff3f] mb-4 uppercase font-bold">{demoT(language, "noShortcuts")}</p>
           <h1 className="font-display leading-[0.85] text-[15vw] md:text-[7.5vw] uppercase">
-            Outwork<br />Yesterday
+            {demoT(language, "outwork").split("\n").map((line) => <span key={line} className="block">{line}</span>)}
           </h1>
           <p className="font-body text-white/60 max-w-md mt-6 text-sm md:text-base">
-            Strength and conditioning coaching built around real programming, not gimmicks.
+            {demoT(language, "fitnessHero")}
           </p>
           <div className="flex items-center gap-4 mt-8">
             <button className="font-body text-xs tracking-[0.1em] uppercase font-bold bg-[#d4ff3f] text-[#0d0e0c] px-7 py-4 hover:bg-white transition-colors">
-              Start Training →
+              {demoT(language, "startTraining")}
             </button>
             <button className="font-body text-xs tracking-[0.1em] uppercase font-bold text-white/70 hover:text-white transition-colors">
-              See Programs
+              {demoT(language, "seePrograms")}
             </button>
           </div>
         </div>
@@ -124,8 +127,8 @@ export default function FitnessAcademy() {
       {/* PROGRAMS */}
       <section className="max-w-7xl mx-auto px-6 py-24 md:py-32">
         <Reveal>
-          <p className="font-body text-xs tracking-[0.3em] text-[#d4ff3f] mb-3 uppercase font-bold">01 — Programs</p>
-          <h2 className="font-display text-4xl md:text-6xl uppercase mb-14">Pick your lane.</h2>
+          <p className="font-body text-xs tracking-[0.3em] text-[#d4ff3f] mb-3 uppercase font-bold">01 — {demoT(language, "programs")}</p>
+          <h2 className="font-display text-4xl md:text-6xl uppercase mb-14">{demoT(language, "pickLane")}</h2>
         </Reveal>
         <div className="grid md:grid-cols-3 gap-6">
           {PROGRAMS.map((p, i) => (
@@ -141,9 +144,9 @@ export default function FitnessAcademy() {
                 <span className={`font-body text-xs font-bold tracking-[0.15em] uppercase ${activeProgram === i ? "text-[#0d0e0c]/60" : "text-white/40"}`}>
                   {p.tag}
                 </span>
-                <h3 className="font-display text-3xl uppercase mt-3 mb-3">{p.name}</h3>
+                <h3 className="font-display text-3xl uppercase mt-3 mb-3">{demoT(language, p.key)}</h3>
                 <p className={`font-body text-sm leading-relaxed ${activeProgram === i ? "text-[#0d0e0c]/70" : "text-white/50"}`}>
-                  {p.desc}
+                  {demoT(language, p.desc)}
                 </p>
               </button>
             </Reveal>
@@ -155,8 +158,8 @@ export default function FitnessAcademy() {
       <section className="bg-[#16170f] border-y border-white/10 py-24 md:py-32">
         <div className="max-w-7xl mx-auto px-6">
           <Reveal>
-            <p className="font-body text-xs tracking-[0.3em] text-[#d4ff3f] mb-3 uppercase font-bold">02 — Coaches</p>
-            <h2 className="font-display text-4xl md:text-6xl uppercase mb-14">Learn from people who lift.</h2>
+            <p className="font-body text-xs tracking-[0.3em] text-[#d4ff3f] mb-3 uppercase font-bold">02 — {demoT(language, "coaches")}</p>
+            <h2 className="font-display text-4xl md:text-6xl uppercase mb-14">{demoT(language, "learnLifters")}</h2>
           </Reveal>
           <div className="grid md:grid-cols-2 gap-8">
             {TRAINERS.map((t, i) => (
@@ -166,7 +169,7 @@ export default function FitnessAcademy() {
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0d0e0c] via-transparent to-transparent" />
                   <div className="absolute bottom-6 left-6">
                     <h3 className="font-display text-2xl uppercase">{t.name}</h3>
-                    <p className="font-body text-xs tracking-[0.15em] text-[#d4ff3f] uppercase font-bold mt-1">{t.role}</p>
+                    <p className="font-body text-xs tracking-[0.15em] text-[#d4ff3f] uppercase font-bold mt-1">{demoT(language, t.role)}</p>
                   </div>
                 </div>
               </Reveal>
@@ -178,23 +181,22 @@ export default function FitnessAcademy() {
       {/* MEMBERSHIP PREVIEW */}
       <section className="max-w-7xl mx-auto px-6 py-24 md:py-32 grid md:grid-cols-2 gap-12 items-center">
         <Reveal className="order-2 md:order-1">
-          <p className="font-body text-xs tracking-[0.3em] text-[#d4ff3f] mb-3 uppercase font-bold">03 — Membership</p>
-          <h2 className="font-display text-4xl md:text-5xl uppercase mb-6">One membership. Every program.</h2>
+          <p className="font-body text-xs tracking-[0.3em] text-[#d4ff3f] mb-3 uppercase font-bold">03 — {demoT(language, "membership")}</p>
+          <h2 className="font-display text-4xl md:text-5xl uppercase mb-6">{demoT(language, "membershipDemo")}</h2>
           <p className="font-body text-white/60 leading-relaxed mb-6">
-            Unlimited access to strength, conditioning, and hybrid classes, plus open gym hours
-            and a program built around your schedule — not a fixed class calendar.
+            {demoT(language, "membershipDesc")}
           </p>
           <ul className="space-y-3 font-body text-sm text-white/70">
-            {["Unlimited class access", "Open gym hours included", "Progress tracked every session"].map((f) => (
+            {["unlimitedClasses", "openGymIncluded", "progressTracked"].map((f) => (
               <li key={f} className="flex items-center gap-3">
                 <span className="w-1.5 h-1.5 bg-[#d4ff3f]" />
-                {f}
+                {demoT(language, f)}
               </li>
             ))}
           </ul>
         </Reveal>
         <Reveal delay={100} className="order-1 md:order-2 overflow-hidden">
-          <img src={BW_IMG} alt="Barbell resting in gym, black and white" className="w-full h-[50vh] object-cover" />
+          <img src={BW_IMG} alt={demoT(language, "fitnessGymAlt")} className="w-full h-[50vh] object-cover" />
         </Reveal>
       </section>
 
@@ -202,8 +204,8 @@ export default function FitnessAcademy() {
       <section className="bg-[#16170f] border-y border-white/10">
         <div className="max-w-4xl mx-auto px-6 py-24 md:py-32">
           <Reveal>
-            <p className="font-body text-xs tracking-[0.3em] text-[#d4ff3f] mb-3 uppercase font-bold text-center">04 — Schedule</p>
-            <h2 className="font-display text-4xl md:text-6xl uppercase mb-14 text-center">This week</h2>
+            <p className="font-body text-xs tracking-[0.3em] text-[#d4ff3f] mb-3 uppercase font-bold text-center">04 — {demoT(language, "schedule")}</p>
+            <h2 className="font-display text-4xl md:text-6xl uppercase mb-14 text-center">{demoT(language, "thisWeek")}</h2>
           </Reveal>
           <div className="divide-y divide-white/10 border-y border-white/10">
             {SCHEDULE.map((s, i) => (
@@ -223,7 +225,7 @@ export default function FitnessAcademy() {
         <div className="absolute inset-0 opacity-25" style={{ background: "radial-gradient(circle at 50% 100%, #d4ff3f33, transparent 60%)" }} />
         <div className="relative max-w-2xl mx-auto px-6">
           <Reveal>
-            <h2 className="font-display text-4xl md:text-6xl uppercase mb-6">Your first session is free.</h2>
+            <h2 className="font-display text-4xl md:text-6xl uppercase mb-6">{demoT(language, "firstFree")}</h2>
             <p className="font-body text-white/50 mb-9">
               A design demo built to show what a high-energy fitness site can feel like.
             </p>
@@ -236,7 +238,7 @@ export default function FitnessAcademy() {
 
       <footer className="border-t border-white/10 py-8">
         <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4 font-body text-xs text-white/30">
-          <span>Forge Academy — concept demo gym.</span>
+          <span>{demoT(language, "fitnessFooter")}</span>
           <span>Design demo 03 / 08</span>
         </div>
       </footer>

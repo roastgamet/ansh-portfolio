@@ -1,4 +1,6 @@
 import { useState, useEffect, useRef } from "react";
+import { useLocalization } from "../i18n";
+import { demoT } from "../i18n/demos";
 
 const HERO_IMG =
   "https://images.unsplash.com/photo-1572885804161-758436fcc8bd?fm=jpg&q=80&w=2200&auto=format&fit=crop";
@@ -6,35 +8,31 @@ const SIDE_IMG =
   "https://images.unsplash.com/photo-1528597469186-bddab681a37f?fm=jpg&q=80&w=2200&auto=format&fit=crop";
 
 const PAINTS = [
-  { name: "Isle of Man Green", hex: "#0f3d2e" },
-  { name: "Sao Paulo Yellow", hex: "#e0a800" },
-  { name: "Frozen Brooklyn Grey", hex: "#5a5f66" },
-  { name: "Jet Black", hex: "#0b0c0e" },
+  { key: "green", hex: "#0f3d2e" },
+  { key: "yellow", hex: "#e0a800" },
+  { key: "grey", hex: "#5a5f66" },
+  { key: "black", hex: "#0b0c0e" },
 ];
 
 const SPECS = [
-  { label: "0–100 km/h", value: "3.5", unit: "s" },
-  { label: "Power", value: "530", unit: "hp" },
-  { label: "Torque", value: "650", unit: "Nm" },
-  { label: "Top speed", value: "290", unit: "km/h" },
+  { key: "zeroToHundred", value: "3.5", unit: "s" },
+  { key: "power", value: "530", unit: "hp" },
+  { key: "torque", value: "650", unit: "Nm" },
+  { key: "topSpeed", value: "290", unit: "km/h" },
 ];
 
 const FEATURES = [
   {
-    title: "S58 Twin-Turbo Inline-6",
-    text: "3.0-litre straight-six, twin mono-scroll turbos, forged internals built for sustained track abuse.",
+    title: "twinTurbo", text: "twinTurboText",
   },
   {
-    title: "M Carbon Ceramic Brakes",
-    text: "Gold-caliper carbon ceramics shed heat fast and cut unsprung weight at every corner.",
+    title: "carbonBrakes", text: "carbonBrakesText",
   },
   {
-    title: "Active M Differential",
-    text: "Electronically controlled locking diff reads slip in milliseconds and redistributes torque.",
+    title: "activeDiff", text: "activeDiffText",
   },
   {
-    title: "Carbon Fibre Roof",
-    text: "Lowers the centre of gravity and trims weight right where it matters most for rotation.",
+    title: "carbonRoof", text: "carbonRoofText",
   },
 ];
 
@@ -77,6 +75,7 @@ function Reveal({ children, className = "", delay = 0 }) {
 }
 
 export default function BMWM4Experience() {
+  const { language } = useLocalization();
   const [angle, setAngle] = useState("front");
   const [paint, setPaint] = useState(PAINTS[0]);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
@@ -123,12 +122,12 @@ export default function BMWM4Experience() {
             M4 <span className="text-[#c8102e]">COMPETITION</span>
           </span>
           <div className="hidden md:flex items-center gap-8 text-xs tracking-[0.15em] text-white/60">
-            <span>PERFORMANCE</span>
-            <span>SHOWCASE</span>
-            <span>CONFIGURE</span>
+            <span>{demoT(language, "navPerformance")}</span>
+            <span>{demoT(language, "navShowcase")}</span>
+            <span>{demoT(language, "navConfigure")}</span>
           </div>
           <button className="text-xs tracking-[0.15em] border border-white/25 px-4 py-2 hover:border-[#c8102e] hover:text-[#c8102e] transition-colors">
-            ENQUIRE →
+            {demoT(language, "enquire")}
           </button>
         </div>
       </nav>
@@ -137,32 +136,32 @@ export default function BMWM4Experience() {
       <section className="relative h-[100svh] w-full overflow-hidden grain">
         <img
           src={HERO_IMG}
-          alt="BMW M4 Competition, front three-quarter, studio lighting"
+            alt={demoT(language, "bmwHeroAlt")}
           className="absolute inset-0 w-full h-full object-cover scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#08090a] via-[#08090a]/30 to-[#08090a]/60" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#08090a]/70 via-transparent to-transparent" />
         <div className="relative z-10 h-full max-w-7xl mx-auto px-6 flex flex-col justify-end pb-20">
           <p className="font-body text-xs tracking-[0.4em] text-[#c8102e] mb-4 animate-[fadein_1s_ease_forwards]">
-            THE ALL-NEW
+            {demoT(language, "allNew")}
           </p>
           <h1 className="font-display font-black leading-[0.85] text-[16vw] md:text-[8.5vw] tracking-tight">
             M4
           </h1>
           <p className="font-body text-white/70 max-w-md mt-6 text-sm md:text-base">
-            530 horsepower, one straight-six, and no interest in being subtle about it.
+            530 {demoT(language, "power").toLowerCase()}, one straight-six, and no interest in being subtle about it.
           </p>
           <div className="flex items-center gap-4 mt-8">
             <button className="font-body text-xs tracking-[0.15em] bg-[#c8102e] text-white px-6 py-3.5 hover:bg-[#a30d26] transition-colors">
-              EXPLORE THE M4 →
+              {demoT(language, "exploreM4")}
             </button>
             <button className="font-body text-xs tracking-[0.15em] text-white/70 px-2 py-3.5 hover:text-white transition-colors">
-              WATCH FILM
+              {demoT(language, "watchFilm")}
             </button>
           </div>
         </div>
         <div className="absolute bottom-8 right-6 z-10 font-body text-[10px] tracking-[0.3em] text-white/40 rotate-90 origin-right">
-          SCROLL
+          {demoT(language, "scroll")}
         </div>
       </section>
 
@@ -181,7 +180,7 @@ export default function BMWM4Experience() {
                   <span className="text-lg md:text-xl text-[#c8102e] ml-1">{s.unit}</span>
                 </div>
                 <div className="font-body text-xs tracking-[0.2em] text-white/40 mt-2 uppercase">
-                  {s.label}
+                  {demoT(language, s.key)}
                 </div>
               </div>
             </Reveal>
@@ -192,9 +191,9 @@ export default function BMWM4Experience() {
       {/* INTERACTIVE SHOWCASE */}
       <section className="max-w-7xl mx-auto px-6 py-24 md:py-32">
         <Reveal>
-          <p className="font-body text-xs tracking-[0.3em] text-[#c8102e] mb-3">01 — SHOWCASE</p>
+          <p className="font-body text-xs tracking-[0.3em] text-[#c8102e] mb-3">{demoT(language, "showcase")}</p>
           <h2 className="font-display font-black text-3xl md:text-5xl max-w-xl mb-12">
-            Every angle earns its place.
+            {demoT(language, "everyAngle")}
           </h2>
         </Reveal>
 
@@ -213,7 +212,7 @@ export default function BMWM4Experience() {
             >
               <img
                 src={angle === "front" ? HERO_IMG : SIDE_IMG}
-                alt={angle === "front" ? "M4 front view" : "M4 rear-quarter view"}
+                  alt={demoT(language, angle === "front" ? "bmwFrontAlt" : "bmwRearAlt")}
                 className="w-full h-[50vh] md:h-[65vh] object-cover"
               />
             </div>
@@ -232,12 +231,12 @@ export default function BMWM4Experience() {
                       : "border-white/30 text-white/70 hover:border-white"
                   }`}
                 >
-                  {a.toUpperCase()}
+                  {demoT(language, a)}
                 </button>
               ))}
             </div>
           </div>
-          <p className="font-body text-xs text-white/30 mt-3">Move your cursor across the image.</p>
+          <p className="font-body text-xs text-white/30 mt-3">{demoT(language, "moveCursor")}</p>
         </Reveal>
       </section>
 
@@ -245,9 +244,9 @@ export default function BMWM4Experience() {
       <section className="bg-[#0c0d0f] border-y border-white/10 py-24 md:py-32">
         <div className="max-w-7xl mx-auto px-6">
           <Reveal>
-            <p className="font-body text-xs tracking-[0.3em] text-[#c8102e] mb-3">02 — ENGINEERING</p>
+            <p className="font-body text-xs tracking-[0.3em] text-[#c8102e] mb-3">{demoT(language, "engineering")}</p>
             <h2 className="font-display font-black text-3xl md:text-5xl max-w-xl mb-14">
-              Built from the track backward.
+              {demoT(language, "builtTrack")}
             </h2>
           </Reveal>
           <div className="grid md:grid-cols-2 gap-px bg-white/10">
@@ -256,9 +255,9 @@ export default function BMWM4Experience() {
                 <div className="bg-[#0c0d0f] p-8 h-full hover:bg-[#111214] transition-colors group">
                   <span className="font-display text-xs text-white/30">{`0${i + 1}`}</span>
                   <h3 className="font-display font-bold text-xl mt-3 mb-2 group-hover:text-[#c8102e] transition-colors">
-                    {f.title}
+                    {demoT(language, f.title)}
                   </h3>
-                  <p className="font-body text-sm text-white/50 leading-relaxed">{f.text}</p>
+                  <p className="font-body text-sm text-white/50 leading-relaxed">{demoT(language, f.text)}</p>
                 </div>
               </Reveal>
             ))}
@@ -269,12 +268,12 @@ export default function BMWM4Experience() {
       {/* CONFIGURATOR */}
       <section className="max-w-7xl mx-auto px-6 py-24 md:py-32">
         <Reveal>
-          <p className="font-body text-xs tracking-[0.3em] text-[#c8102e] mb-3">03 — CONFIGURE</p>
+          <p className="font-body text-xs tracking-[0.3em] text-[#c8102e] mb-3">{demoT(language, "configure")}</p>
           <h2 className="font-display font-black text-3xl md:text-5xl max-w-xl mb-4">
-            Pick a finish. See it come alive.
+            {demoT(language, "pickFinish")}
           </h2>
           <p className="font-body text-white/40 text-sm max-w-md mb-10">
-            A concept preview of the paint palette — the ambient glow shifts with your selection.
+            {demoT(language, "paintDescription")}
           </p>
         </Reveal>
         <Reveal delay={100}>
@@ -282,21 +281,21 @@ export default function BMWM4Experience() {
             className="relative rounded-sm overflow-hidden border border-white/10 h-[40vh] md:h-[50vh]"
             style={{ background: `radial-gradient(circle at 30% 30%, ${paint.hex}33, #0c0d0f 65%)` }}
           >
-            <img src={SIDE_IMG} alt="BMW M4 studio side profile" className="absolute inset-0 w-full h-full object-cover opacity-90" />
+            <img src={SIDE_IMG} alt={demoT(language, "bmwSideAlt")} className="absolute inset-0 w-full h-full object-cover opacity-90" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#08090a] via-transparent to-transparent" />
             <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between">
               <div>
-                <div className="font-display font-bold text-lg">{paint.name}</div>
-                <div className="font-body text-xs text-white/40">Concept finish</div>
+                <div className="font-display font-bold text-lg">{demoT(language, paint.key)}</div>
+                <div className="font-body text-xs text-white/40">{demoT(language, "conceptFinish")}</div>
               </div>
               <div className="flex gap-3">
                 {PAINTS.map((p) => (
                   <button
                     key={p.name}
                     onClick={() => setPaint(p)}
-                    aria-label={p.name}
+                    aria-label={demoT(language, p.key)}
                     className={`w-8 h-8 rounded-full border-2 transition-transform hover:scale-110 ${
-                      paint.name === p.name ? "border-white scale-110" : "border-white/20"
+                      paint.key === p.key ? "border-white scale-110" : "border-white/20"
                     }`}
                     style={{ backgroundColor: p.hex }}
                   />
@@ -316,14 +315,13 @@ export default function BMWM4Experience() {
         <div className="relative max-w-3xl mx-auto px-6 text-center">
           <Reveal>
             <h2 className="font-display font-black text-3xl md:text-5xl mb-6">
-              This is a concept build, not a dealership.
+              {demoT(language, "finalM4Title")}
             </h2>
             <p className="font-body text-white/50 mb-10 max-w-lg mx-auto">
-              A design demo built to show what a premium automotive site can feel like — motion,
-              restraint, and a clear point of view.
+              {demoT(language, "premiumAuto")}
             </p>
             <button className="font-body text-xs tracking-[0.15em] bg-[#c8102e] text-white px-8 py-4 hover:bg-[#a30d26] transition-colors">
-              BACK TO PORTFOLIO →
+              {demoT(language, "backPortfolio")}
             </button>
           </Reveal>
         </div>
@@ -332,8 +330,8 @@ export default function BMWM4Experience() {
       {/* FOOTER */}
       <footer className="border-t border-white/10 py-8">
         <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4 font-body text-xs text-white/30">
-          <span>M4 Experience — concept demo, not affiliated with BMW AG.</span>
-          <span>Design demo 01 / 08</span>
+          <span>{demoT(language, "m4Footer")}</span>
+            <span>{demoT(language, "designDemo01")}</span>
         </div>
       </footer>
     </div>

@@ -36,7 +36,7 @@ type TranslationSet = Partial<Record<TranslationKey, string>>;
 const english = {
   skip: "Skip to content",
   navHome: "Home", navWork: "Work", navDemos: "Demos", navServices: "Services", navAbout: "About", navFaq: "FAQ", navContact: "Contact", navTalk: "Let's Talk",
-  language: "Language", currency: "Currency", changeLanguageCurrency: "Change language and currency",
+  language: "Language", currency: "Currency", changeLanguageCurrency: "Change language and currency", filterDemos: "Filter demos by category", namePlaceholder: "Your name", emailPlaceholder: "you@email.com", entrySequence: "Entry sequence", ready: "READY.", builtBy: "BUILT BY ANSH", loadingTagline: "Design • Code • Experience",
   available: "Currently taking on new projects", unavailable: "Currently unavailable for new projects",
   heroEyebrow: "Available for select projects / 2026", heroTitle: "Digital work", heroTitleSecond: "with a point of view.",
   heroDescription: "I design and build websites and interactive digital experiences for businesses, creators, and people with something worth putting online.", heroWork: "See My Work", designBuild: "Design + build", scrollExplore: "Scroll to explore",

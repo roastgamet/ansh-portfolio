@@ -53,7 +53,7 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
       <div className="relative flex w-full max-w-3xl flex-col gap-12 px-7 sm:gap-16 sm:px-12">
         <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-text-muted">
           <span>Portfolio / 2026</span>
-          <span>Entry sequence</span>
+          <span>{t("entrySequence")}</span>
         </div>
 
         <div className="flex flex-col gap-5">
@@ -63,7 +63,7 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
             transition={{ duration: 0.65, ease: "easeOut" }}
             className="font-display text-[clamp(2.8rem,8vw,7rem)] font-medium leading-[0.9] tracking-[-0.07em] text-text-primary"
           >
-            {ready ? "READY." : "BUILT BY ANSH"}
+            {ready ? t("ready") : t("builtBy")}
           </motion.p>
           <motion.span
             initial={{ opacity: 0 }}
@@ -71,7 +71,7 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
             transition={{ duration: 0.35 }}
             className="font-mono text-[10px] uppercase tracking-[0.24em] text-accent sm:text-xs"
           >
-            Design • Code • Experience
+            {t("loadingTagline")}
           </motion.span>
         </div>
 

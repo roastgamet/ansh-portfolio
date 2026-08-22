@@ -55,7 +55,7 @@ export default function DemoWebsites() {
           </span>
         </div>
 
-        <div className="flex flex-wrap gap-x-6 border-b border-border/70" role="group" aria-label="Filter demos by category">
+        <div className="flex flex-wrap gap-x-6 border-b border-border/70" role="group" aria-label={t("filterDemos")}>
           {demoCategories.map((category) => (
             <button
               key={category}

@@ -1,4 +1,6 @@
 import { useState, useEffect, useRef } from "react";
+import { useLocalization } from "../i18n";
+import { demoT } from "../i18n/demos";
 
 const HERO_IMG =
   "https://images.unsplash.com/photo-1762806883627-4bcbfad98a2c?fm=jpg&q=80&w=2200&auto=format&fit=crop";
@@ -12,25 +14,20 @@ const DISH_3 =
   "https://images.unsplash.com/photo-1588168333986-5078d3ae3976?fm=jpg&q=80&w=1200&auto=format&fit=crop";
 
 const DISHES = [
-  { img: DISH_1, name: "Seared Scallop, Brown Butter", note: "Cauliflower purée, brown butter, crisp sage" },
-  { img: DISH_2, name: "Slow Braised Short Rib", note: "Root vegetables, red wine jus, roasted marrow" },
-  { img: DISH_3, name: "Dark Chocolate Torte", note: "Espresso crémeux, candied orange, sea salt" },
+  { img: DISH_1, name: "dishScallop", note: "dishScallopNote" },
+  { img: DISH_2, name: "dishRib", note: "dishRibNote" },
+  { img: DISH_3, name: "dishTorte", note: "dishTorteNote" },
 ];
 
 const MENU = [
-  { section: "To Start", items: [
-    { name: "Burrata, heirloom tomato", price: "16" },
-    { name: "Charred octopus, white beans", price: "22" },
-    { name: "Wild mushroom tart", price: "18" },
+  { section: "toStart", items: [
+    { name: "burrata", price: "16" }, { name: "octopus", price: "22" }, { name: "mushroom", price: "18" },
   ]},
-  { section: "Mains", items: [
-    { name: "Seared scallop, brown butter", price: "34" },
-    { name: "Slow braised short rib", price: "38" },
-    { name: "Roasted half chicken, jus", price: "29" },
+  { section: "mains", items: [
+    { name: "scallopMain", price: "34" }, { name: "ribMain", price: "38" }, { name: "chicken", price: "29" },
   ]},
-  { section: "To Finish", items: [
-    { name: "Dark chocolate torte", price: "13" },
-    { name: "Olive oil cake, citrus", price: "12" },
+  { section: "toFinish", items: [
+    { name: "torteMain", price: "13" }, { name: "cake", price: "12" },
   ]},
 ];
 
@@ -68,6 +65,8 @@ function Reveal({ children, className = "", delay = 0 }) {
 }
 
 export default function ModernRestaurant() {
+  const { language } = useLocalization();
+  const text = (key) => demoT(language, `restaurant.${key}`);
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -90,34 +89,32 @@ export default function ModernRestaurant() {
         <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
           <span className="font-display italic text-2xl tracking-wide">Ember &amp; Vine</span>
           <div className="hidden md:flex items-center gap-9 text-xs tracking-[0.2em] text-[#f2e9db]/60 uppercase">
-            <span>Menu</span>
-            <span>Atmosphere</span>
-            <span>Visit</span>
+            <span>{text("menu")}</span><span>{text("atmosphere")}</span><span>{text("visit")}</span>
           </div>
           <button className="font-body text-xs tracking-[0.15em] uppercase border border-[#c99a4a] text-[#c99a4a] px-5 py-2.5 hover:bg-[#c99a4a] hover:text-[#1a1511] transition-colors">
-            Reserve
+            {text("reserve")}
           </button>
         </div>
       </nav>
 
       {/* HERO */}
       <section className="relative h-[95svh] w-full overflow-hidden">
-        <img src={HERO_IMG} alt="Warm, dimly lit dining table with lamp glow" className="absolute inset-0 w-full h-full object-cover" />
+        <img src={HERO_IMG} alt={text("heroAlt")} className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#1a1511] via-[#1a1511]/40 to-[#1a1511]/50" />
         <div className="relative z-10 h-full max-w-6xl mx-auto px-6 flex flex-col justify-end pb-24">
-          <p className="font-body text-xs tracking-[0.35em] text-[#c99a4a] mb-4 uppercase">Est. in a quiet corner of the city</p>
+          <p className="font-body text-xs tracking-[0.35em] text-[#c99a4a] mb-4 uppercase">{text("established")}</p>
           <h1 className="font-display italic font-medium leading-[0.95] text-[13vw] md:text-[6vw]">
             Ember &amp; Vine
           </h1>
           <p className="font-body text-[#f2e9db]/60 max-w-md mt-6 text-sm md:text-base">
-            Seasonal plates, slow fires, and a wine list worth lingering over.
+            {text("heroDescription")}
           </p>
           <div className="flex items-center gap-5 mt-8">
             <button className="font-body text-xs tracking-[0.15em] uppercase bg-[#c99a4a] text-[#1a1511] px-6 py-3.5 hover:bg-[#e0b568] transition-colors">
-              Reserve a table
+              {text("reserveTable")}
             </button>
             <button className="font-body text-xs tracking-[0.15em] uppercase text-[#f2e9db]/70 hover:text-[#f2e9db] transition-colors">
-              View menu
+              {text("viewMenu")}
             </button>
           </div>
         </div>
@@ -126,9 +123,9 @@ export default function ModernRestaurant() {
       {/* FEATURED DISHES */}
       <section className="max-w-6xl mx-auto px-6 py-24 md:py-32">
         <Reveal>
-          <p className="font-body text-xs tracking-[0.3em] text-[#c99a4a] mb-3 uppercase">From the kitchen</p>
+          <p className="font-body text-xs tracking-[0.3em] text-[#c99a4a] mb-3 uppercase">{text("fromKitchen")}</p>
           <h2 className="font-display italic font-medium text-4xl md:text-5xl max-w-lg mb-14">
-            A few of tonight's plates.
+            {text("platesTitle")}
           </h2>
         </Reveal>
         <div className="grid md:grid-cols-3 gap-8">
@@ -138,12 +135,12 @@ export default function ModernRestaurant() {
                 <div className="overflow-hidden rounded-sm mb-5">
                   <img
                     src={d.img}
-                    alt={d.name}
+                    alt={text(d.name)}
                     className="w-full h-72 object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
                 </div>
-                <h3 className="font-display italic text-2xl mb-1">{d.name}</h3>
-                <p className="font-body text-sm text-[#f2e9db]/50">{d.note}</p>
+                <h3 className="font-display italic text-2xl mb-1">{text(d.name)}</h3>
+                <p className="font-body text-sm text-[#f2e9db]/50">{text(d.note)}</p>
               </div>
             </Reveal>
           ))}
@@ -154,18 +151,18 @@ export default function ModernRestaurant() {
       <section className="border-y border-[#c99a4a]/15 bg-[#1f1913]">
         <div className="max-w-3xl mx-auto px-6 py-24 md:py-32">
           <Reveal>
-            <p className="font-body text-xs tracking-[0.3em] text-[#c99a4a] mb-3 uppercase text-center">The short list</p>
-            <h2 className="font-display italic font-medium text-4xl md:text-5xl text-center mb-14">A taste of the menu</h2>
+            <p className="font-body text-xs tracking-[0.3em] text-[#c99a4a] mb-3 uppercase text-center">{text("shortList")}</p>
+            <h2 className="font-display italic font-medium text-4xl md:text-5xl text-center mb-14">{text("menuTitle")}</h2>
           </Reveal>
           <div className="space-y-14">
             {MENU.map((group, gi) => (
               <Reveal key={group.section} delay={gi * 90}>
                 <div>
-                  <h3 className="font-display italic text-xl text-[#c99a4a] mb-5 text-center">{group.section}</h3>
+                  <h3 className="font-display italic text-xl text-[#c99a4a] mb-5 text-center">{text(group.section)}</h3>
                   <ul className="space-y-4">
                     {group.items.map((item) => (
                       <li key={item.name} className="flex items-baseline font-body text-[15px]">
-                        <span>{item.name}</span>
+                        <span>{text(item.name)}</span>
                         <span className="dot-leader" />
                         <span className="text-[#f2e9db]/60">{item.price}</span>
                       </li>
@@ -181,20 +178,18 @@ export default function ModernRestaurant() {
       {/* ABOUT / ATMOSPHERE */}
       <section className="max-w-6xl mx-auto px-6 py-24 md:py-32 grid md:grid-cols-2 gap-12 items-center">
         <Reveal className="overflow-hidden rounded-sm">
-          <img src={ATMOSPHERE_IMG} alt="Warm bar interior with rows of bottles" className="w-full h-[50vh] object-cover" />
+          <img src={ATMOSPHERE_IMG} alt={text("roomAlt")} className="w-full h-[50vh] object-cover" />
         </Reveal>
         <Reveal delay={100}>
-          <p className="font-body text-xs tracking-[0.3em] text-[#c99a4a] mb-3 uppercase">The room</p>
+          <p className="font-body text-xs tracking-[0.3em] text-[#c99a4a] mb-3 uppercase">{text("room")}</p>
           <h2 className="font-display italic font-medium text-4xl md:text-5xl mb-6">
-            Low light, slow nights.
+            {text("roomTitle")}
           </h2>
           <p className="font-body text-[#f2e9db]/60 leading-relaxed mb-4">
-            Eighteen tables, a copper-topped bar, and a kitchen you can watch work. We keep the
-            room warm and the pace unhurried — this is a place for a long dinner, not a quick one.
+            {text("roomDescription")}
           </p>
           <p className="font-body text-[#f2e9db]/60 leading-relaxed">
-            The menu shifts with the season and the market. What's listed tonight may not be here
-            next month, and that's exactly the point.
+            {text("seasonDescription")}
           </p>
         </Reveal>
       </section>
@@ -203,16 +198,16 @@ export default function ModernRestaurant() {
       <section className="border-t border-[#c99a4a]/15">
         <div className="max-w-6xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-12">
           <Reveal>
-            <p className="font-body text-xs tracking-[0.3em] text-[#c99a4a] mb-3 uppercase">Find us</p>
+            <p className="font-body text-xs tracking-[0.3em] text-[#c99a4a] mb-3 uppercase">{text("findUs")}</p>
             <p className="font-display italic text-2xl mb-2">214 Elm Street</p>
-            <p className="font-body text-[#f2e9db]/50 text-sm">Riverside District, open nightly</p>
+            <p className="font-body text-[#f2e9db]/50 text-sm">{text("district")}</p>
           </Reveal>
           <Reveal delay={80}>
-            <p className="font-body text-xs tracking-[0.3em] text-[#c99a4a] mb-3 uppercase">Hours</p>
+            <p className="font-body text-xs tracking-[0.3em] text-[#c99a4a] mb-3 uppercase">{text("hours")}</p>
             <div className="font-body text-sm text-[#f2e9db]/70 space-y-1.5">
-              <div className="flex justify-between max-w-xs"><span>Tue – Thu</span><span>5:30pm – 10pm</span></div>
-              <div className="flex justify-between max-w-xs"><span>Fri – Sat</span><span>5:30pm – 11pm</span></div>
-              <div className="flex justify-between max-w-xs"><span>Sun – Mon</span><span>Closed</span></div>
+              <div className="flex justify-between max-w-xs"><span>{text("tueThu")}</span><span>5:30pm – 10pm</span></div>
+              <div className="flex justify-between max-w-xs"><span>{text("friSat")}</span><span>5:30pm – 11pm</span></div>
+              <div className="flex justify-between max-w-xs"><span>{text("sunMon")}</span><span>{text("closed")}</span></div>
             </div>
           </Reveal>
         </div>
@@ -224,13 +219,13 @@ export default function ModernRestaurant() {
         <div className="relative max-w-2xl mx-auto px-6">
           <Reveal>
             <h2 className="font-display italic font-medium text-4xl md:text-5xl mb-6">
-              Save your table for tonight.
+              {text("finalTitle")}
             </h2>
             <p className="font-body text-[#f2e9db]/50 mb-9">
-              A design demo built to show what a warm, atmospheric restaurant site can feel like.
+              {text("finalDescription")}
             </p>
             <button className="font-body text-xs tracking-[0.15em] uppercase bg-[#c99a4a] text-[#1a1511] px-8 py-4 hover:bg-[#e0b568] transition-colors">
-              Reserve a table
+              {text("reserveTable")}
             </button>
           </Reveal>
         </div>
@@ -238,7 +233,7 @@ export default function ModernRestaurant() {
 
       <footer className="border-t border-[#c99a4a]/15 py-8">
         <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4 font-body text-xs text-[#f2e9db]/30">
-          <span>Ember &amp; Vine — concept demo restaurant.</span>
+          <span>{text("footer")}</span>
           <span>Design demo 02 / 08</span>
         </div>
       </footer>
