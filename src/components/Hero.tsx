@@ -3,8 +3,10 @@ import Button from "./Button";
 import BrowserWindow from "./BrowserWindow";
 import MiniSite from "./MiniSite";
 import { AVAILABLE } from "../lib/site";
+import { useLocalization } from "../i18n";
 
 export default function Hero() {
+  const { t } = useLocalization();
   return (
     <section id="home" className="relative overflow-hidden pb-20 pt-32 sm:pb-28 sm:pt-40">
       <div
@@ -21,24 +23,22 @@ export default function Hero() {
         >
           <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-text-muted">
             <span className="h-px w-10 bg-accent" />
-            {AVAILABLE
-              ? "Currently taking on new projects"
-              : "Currently unavailable for new projects"}
+            {AVAILABLE ? t("available") : t("unavailable")}
           </div>
 
           <h1 className="max-w-4xl font-display text-[clamp(3.5rem,8vw,8.8rem)] font-medium leading-[0.88] tracking-[-0.07em] text-text-primary">
-            Digital work
-            <span className="block pl-[10vw] text-text-secondary">with a point of view.</span>
+            {t("heroTitle")}
+            <span className="block pl-[10vw] text-text-secondary">{t("heroTitleSecond")}</span>
           </h1>
 
           <div className="flex max-w-xl flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <p className="max-w-sm text-base leading-relaxed text-text-secondary sm:text-lg">
-              I design and build websites and interactive digital experiences for businesses, creators, and people with something worth putting online.
+              {t("heroDescription")}
             </p>
 
             <div className="flex shrink-0 gap-3">
               <Button href="#work" variant="primary" showArrow>
-                See My Work
+                {t("heroWork")}
               </Button>
             </div>
           </div>
@@ -61,8 +61,8 @@ export default function Hero() {
 
           <div className="absolute left-0 top-8 z-20 hidden border-l border-accent pl-3 font-mono text-[10px] uppercase leading-loose tracking-[0.2em] text-text-muted sm:block">
             <span className="block text-text-primary">01 / 04</span>
-            <span className="block">Design + build</span>
-            <span className="block">Scroll to explore</span>
+            <span className="block">{t("designBuild")}</span>
+            <span className="block">{t("scrollExplore")}</span>
           </div>
         </motion.div>
       </div>

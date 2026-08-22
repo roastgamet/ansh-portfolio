@@ -4,17 +4,19 @@ import SectionHeading from "./SectionHeading";
 import BrowserWindow from "./BrowserWindow";
 import MiniSite from "./MiniSite";
 import { projects } from "../data/projects";
+import { useLocalization } from "../i18n";
 
 const themes = ["business", "product", "personal"] as const;
 
 export default function Work() {
+  const { t } = useLocalization();
   return (
     <section id="work" className="section-py border-y border-border/60 bg-surface/30">
       <div className="container-px mx-auto flex max-w-7xl flex-col gap-14">
         <SectionHeading
-          eyebrow="My Work"
-          title="Things I've Built"
-          description="Projects I've created to explore design and code — not client work, just proof I can build."
+          eyebrow={t("workEyebrow")}
+          title={t("workTitle")}
+          description={t("workDescription")}
         />
 
         <div className="flex flex-col">
@@ -39,7 +41,7 @@ export default function Work() {
 
               <div className="flex flex-col gap-4">
                 <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.16em] text-text-muted">
-                  <span>0{i + 1} / Selected work</span>
+                  <span>0{i + 1} / {t("selectedWork")}</span>
                   <ArrowUpRight size={16} className="text-accent transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
                 </div>
                 <h3 className="font-display text-2xl font-medium tracking-tight sm:text-4xl">
