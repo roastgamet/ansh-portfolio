@@ -1,7 +1,9 @@
 import { motion } from "framer-motion";
 import { SITE_FIRST_NAME } from "../lib/site";
+import { useLocalization } from "../i18n";
 
 export default function About() {
+  const { t } = useLocalization();
   return (
     <section id="about" className="py-14 sm:py-20">
       <div className="container-px max-w-7xl mx-auto">
@@ -19,10 +21,10 @@ export default function About() {
           <div className="relative px-7 py-9 sm:px-12 sm:py-12 lg:px-16 lg:py-14">
             <div className="flex max-w-3xl flex-col gap-5">
               <span className="font-mono text-xs tracking-widest uppercase text-accent">
-                About
+                {t("aboutEyebrow")}
               </span>
               <p className="text-2xl font-medium leading-[1.25] tracking-tight text-text-primary sm:text-3xl lg:text-4xl">
-                Hey, I'm <span className="text-text-primary">{SITE_FIRST_NAME}</span> — I design and build websites, and I'm currently growing my portfolio. Open to taking on new projects.
+                {t("aboutText", { name: SITE_FIRST_NAME })}
               </p>
             </div>
           </div>

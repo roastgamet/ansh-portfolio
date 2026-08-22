@@ -1,44 +1,23 @@
 import { motion } from "framer-motion";
 import SectionHeading from "./SectionHeading";
-
-const steps = [
-  {
-    number: "01",
-    title: "Tell Me Your Idea",
-    description:
-      "You tell me what you need, show me examples you like, and explain what you're trying to achieve.",
-  },
-  {
-    number: "02",
-    title: "We Figure Out The Design",
-    description: "I'll create the structure and visual direction for the website.",
-  },
-  {
-    number: "03",
-    title: "I Build It",
-    description: "I turn the design into a responsive, working website.",
-  },
-  {
-    number: "04",
-    title: "You Review It",
-    description:
-      "You tell me what you'd like changed and I'll make the agreed adjustments.",
-  },
-  {
-    number: "05",
-    title: "Launch",
-    description: "Once everything looks good, the website is ready to go live.",
-  },
-];
+import { useLocalization } from "../i18n";
 
 export default function HowItWorks() {
+  const { t } = useLocalization();
+  const steps = [
+    { number: "01", title: t("step1"), description: t("step1d") },
+    { number: "02", title: t("step2"), description: t("step2d") },
+    { number: "03", title: t("step3"), description: t("step3d") },
+    { number: "04", title: t("step4"), description: t("step4d") },
+    { number: "05", title: t("step5"), description: t("step5d") },
+  ];
   return (
     <section className="section-py bg-surface/40">
       <div className="container-px max-w-7xl mx-auto flex flex-col gap-14">
         <SectionHeading
-          eyebrow="Process"
-          title="How It Works"
-          description="A simple, five-step process — designed so you always know what happens next."
+          eyebrow={t("processEyebrow")}
+          title={t("processTitle")}
+          description={t("processDescription")}
         />
 
         <div className="grid md:grid-cols-5 gap-6 relative">

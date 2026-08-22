@@ -1,25 +1,26 @@
 import { SITE_NAME } from "../lib/site";
-
-const links = [
-  { label: "Work", href: "#work" },
-  { label: "Services", href: "#services" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
-];
+import { useLocalization } from "../i18n";
 
 export default function Footer() {
+  const { t } = useLocalization();
+  const localizedLinks = [
+    { label: t("navWork"), href: "#work" },
+    { label: t("navServices"), href: "#services" },
+    { label: t("navAbout"), href: "#about" },
+    { label: t("navContact"), href: "#contact" },
+  ];
   return (
     <footer className="border-t border-border">
       <div className="container-px max-w-7xl mx-auto py-10 flex flex-col sm:flex-row items-center justify-between gap-6">
         <div className="flex flex-col items-center sm:items-start gap-1">
           <span className="font-display font-semibold">{SITE_NAME}</span>
           <span className="text-text-muted text-sm">
-            Designing and building websites.
+            {t("footerDescription")}
           </span>
         </div>
 
         <ul className="flex gap-6">
-          {links.map((l) => (
+          {localizedLinks.map((l) => (
             <li key={l.href}>
               <a
                 href={l.href}

@@ -1,39 +1,20 @@
 import { motion } from "framer-motion";
 import { Building2, Rocket, User, Sparkles } from "lucide-react";
 import SectionHeading from "./SectionHeading";
-
-const services = [
-  {
-    icon: Building2,
-    title: "Business Websites",
-    description:
-      "A clean website for your business so people can easily understand what you do and how to contact you.",
-  },
-  {
-    icon: Rocket,
-    title: "Landing Pages",
-    description:
-      "A focused page for a product, service, event, or idea — built to get one thing across clearly.",
-  },
-  {
-    icon: User,
-    title: "Portfolio Websites",
-    description:
-      "Personal websites for creators, freelancers, students, and professionals who want to be found.",
-  },
-  {
-    icon: Sparkles,
-    title: "Custom Websites",
-    description:
-      "Something more unique? We can build the design around your idea from the ground up.",
-  },
-];
+import { useLocalization } from "../i18n";
 
 export default function Services() {
+  const { t } = useLocalization();
+  const services = [
+    { icon: Building2, title: t("business"), description: t("businessDescription") },
+    { icon: Rocket, title: t("landing"), description: t("landingDescription") },
+    { icon: User, title: t("portfolio"), description: t("portfolioDescription") },
+    { icon: Sparkles, title: t("custom"), description: t("customDescription") },
+  ];
   return (
     <section id="services" className="section-py">
       <div className="container-px max-w-7xl mx-auto flex flex-col gap-14">
-        <SectionHeading eyebrow="Services" title="What I Can Build" />
+        <SectionHeading eyebrow={t("servicesEyebrow")} title={t("servicesTitle")} />
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {services.map((s, i) => (

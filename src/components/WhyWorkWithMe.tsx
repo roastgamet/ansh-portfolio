@@ -1,38 +1,20 @@
 import { motion } from "framer-motion";
 import { Heart, Layers, MessageCircle, TrendingUp } from "lucide-react";
 import SectionHeading from "./SectionHeading";
-
-const reasons = [
-  {
-    icon: Heart,
-    title: "I Actually Care About The Design",
-    description:
-      "I like paying attention to the small details that make a website feel polished.",
-  },
-  {
-    icon: Layers,
-    title: "Your Website Won't Be A Generic Template",
-    description: "I'll build the design around what you're trying to achieve.",
-  },
-  {
-    icon: MessageCircle,
-    title: "You Can Talk To Me Directly",
-    description:
-      "No complicated agency process. You can simply explain what you want.",
-  },
-  {
-    icon: TrendingUp,
-    title: "I'm Building My Reputation",
-    description:
-      "Because I'm growing my portfolio, I'm focused on doing good work and making every project count.",
-  },
-];
+import { useLocalization } from "../i18n";
 
 export default function WhyWorkWithMe() {
+  const { t } = useLocalization();
+  const reasons = [
+    { icon: Heart, title: t("careTitle"), description: t("careDescription") },
+    { icon: Layers, title: t("genericTitle"), description: t("genericDescription") },
+    { icon: MessageCircle, title: t("directTitle"), description: t("directDescription") },
+    { icon: TrendingUp, title: t("reputationTitle"), description: t("reputationDescription") },
+  ];
   return (
     <section className="section-py">
       <div className="container-px max-w-7xl mx-auto flex flex-col gap-14">
-        <SectionHeading eyebrow="Why Me" title="Why Work With Me?" />
+        <SectionHeading eyebrow={t("whyEyebrow")} title={t("whyTitle")} />
 
         <div className="grid sm:grid-cols-2 gap-5">
           {reasons.map((r, i) => (

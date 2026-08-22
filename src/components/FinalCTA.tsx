@@ -1,7 +1,9 @@
 import { motion } from "framer-motion";
 import Button from "./Button";
+import { useLocalization } from "../i18n";
 
 export default function FinalCTA() {
+  const { t } = useLocalization();
   return (
     <section className="section-py">
       <div className="container-px max-w-5xl mx-auto">
@@ -22,14 +24,14 @@ export default function FinalCTA() {
           />
           <div className="relative flex flex-col items-center gap-5">
             <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight max-w-2xl">
-              Maybe your next website could be the next project here.
+              {t("finalTitle")}
             </h2>
             <p className="text-text-secondary text-lg max-w-md">
-              Have an idea you've been putting off? Let's talk about it.
+              {t("finalDescription")}
             </p>
             <div className="pt-2">
               <Button href="#contact" variant="primary" showArrow>
-                Start A Conversation
+                {t("finalButton")}
               </Button>
             </div>
           </div>
