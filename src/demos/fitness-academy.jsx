@@ -132,7 +132,7 @@ export default function FitnessAcademy() {
         </Reveal>
         <div className="grid md:grid-cols-3 gap-6">
           {PROGRAMS.map((p, i) => (
-            <Reveal key={p.name} delay={i * 90}>
+            <Reveal key={p.key} delay={i * 90}>
               <button
                 onMouseEnter={() => setActiveProgram(i)}
                 className={`w-full text-left p-8 border transition-all duration-300 h-full ${

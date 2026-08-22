@@ -169,7 +169,7 @@ export default function BMWM4Experience() {
       <section className="border-y border-white/10 bg-[#0c0d0f]">
         <div className="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4">
           {SPECS.map((s, i) => (
-            <Reveal key={s.label} delay={i * 80}>
+            <Reveal key={s.key} delay={i * 80}>
               <div
                 className={`py-10 md:py-14 ${
                   i !== 0 ? "md:border-l border-white/10" : ""
