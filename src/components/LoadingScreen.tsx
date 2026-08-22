@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 import { animate, motion, useMotionValue, useTransform } from "framer-motion";
+import { useLocalization } from "../i18n";
 
 interface LoadingScreenProps {
   onComplete: () => void;
 }
 
 export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
+  const { t } = useLocalization();
   const [ready, setReady] = useState(false);
   const [exiting, setExiting] = useState(false);
   const progress = useMotionValue(0);
@@ -41,7 +43,7 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
       animate={exiting ? { y: "-100%" } : { y: 0 }}
       transition={{ duration: 0.45, ease: [0.76, 0, 0.24, 1] }}
       className="fixed inset-0 z-[100] flex min-h-screen items-center justify-center overflow-hidden bg-bg"
-      aria-label="Loading portfolio"
+      aria-label={t("loading")}
       role="status"
     >
       <div
@@ -81,7 +83,7 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
             />
           </div>
           <div className="flex justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-text-muted">
-            <span>Loading experience</span>
+            <span>{t("loading")}</span>
             <motion.span>{percentage}</motion.span>
           </div>
         </div>

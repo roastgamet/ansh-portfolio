@@ -6,6 +6,7 @@ import BrowserWindow from "./BrowserWindow";
 import MiniSite from "./MiniSite";
 import Button from "./Button";
 import { demos, demoCategories, type DemoCategory } from "../data/demos";
+import { useLocalization } from "../i18n";
 
 const themeByCategory: Record<string, "business" | "product" | "personal" | "restaurant" | "fitness" | "ecommerce"> = {
   Automotive: "business",
@@ -26,6 +27,7 @@ function DemoTag({ label }: { label: string }) {
 }
 
 export default function DemoWebsites() {
+  const { t } = useLocalization();
   const [filter, setFilter] = useState<DemoCategory | "All">("All");
   const [showAll, setShowAll] = useState(false);
   const featured = demos.find((demo) => demo.featured) ?? demos[0];
@@ -42,14 +44,14 @@ export default function DemoWebsites() {
       <div className="container-px mx-auto flex max-w-7xl flex-col gap-14">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
-            eyebrow="Demo Websites"
-            title="Four directions, one craft."
-            description="A set of original concepts exploring how identity, motion, and interaction change with the project."
+            eyebrow={t("demoEyebrow")}
+            title={t("demoTitle")}
+            description={t("demoDescription")}
           />
           <span className="hidden max-w-[12rem] pb-1 text-right font-mono text-[10px] uppercase leading-relaxed tracking-[0.18em] text-text-muted lg:block">
-            Scroll through the index
+            {t("demoIndex")}
             <br />
-            Open what catches you
+            {t("demoOpen")}
           </span>
         </div>
 
@@ -86,7 +88,7 @@ export default function DemoWebsites() {
             >
               <div className="relative min-h-[18rem] overflow-hidden border-b border-border/70 p-4 sm:p-7 lg:border-b-0 lg:border-r">
                 <div className="absolute left-7 top-7 z-10 font-mono text-[10px] uppercase tracking-[0.18em] text-white/60 sm:left-10 sm:top-10">
-                  Featured / 01
+                  {t("featured")}
                 </div>
                 <BrowserWindow url={featured.url} className="h-full transition-transform duration-700 group-hover:scale-[1.015]">
                   <div className="h-64 sm:h-80 lg:h-[27rem]">
@@ -97,7 +99,7 @@ export default function DemoWebsites() {
               <div className="flex flex-col justify-between gap-10 p-7 sm:p-10 lg:p-12">
                 <div className="flex flex-col gap-5">
                   <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
-                    {featured.category} / Interactive concept
+                    {featured.category} / {t("interactiveConcept")}
                   </span>
                   <h3 className="max-w-sm font-display text-4xl font-medium leading-[0.95] tracking-[-0.05em] sm:text-5xl">
                     {featured.name}
@@ -141,7 +143,7 @@ export default function DemoWebsites() {
                   {demo.technologies.map((technology) => <DemoTag key={technology} label={technology} />)}
                 </div>
                 <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-text-primary">
-                  Open demo
+                  {t("openDemo")}
                   <ExternalLink size={14} className="text-accent transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </span>
               </div>
@@ -149,7 +151,7 @@ export default function DemoWebsites() {
           ))}
         </div>
 
-        {visibleDemos.length === 0 && <p className="py-8 text-center text-text-muted">No demos in this category yet.</p>}
+        {visibleDemos.length === 0 && <p className="py-8 text-center text-text-muted">{t("noDemos")}</p>}
 
         {filter === "All" && !showAll && demos.length > visibleDemos.length && (
           <button
@@ -157,17 +159,17 @@ export default function DemoWebsites() {
             onClick={() => setShowAll(true)}
             className="group self-start border-b border-accent pb-2 font-mono text-[11px] uppercase tracking-[0.14em] text-text-primary transition-colors hover:text-accent"
           >
-            View all projects
+            {t("viewAll")}
             <ArrowUpRight size={14} className="ml-2 inline transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </button>
         )}
 
         <div className="flex flex-col items-start justify-between gap-6 border-t border-border/70 pt-8 sm:flex-row sm:items-center">
           <div>
-            <h3 className="font-display text-2xl font-medium tracking-tight">Like what you see?</h3>
-            <p className="mt-1 text-sm text-text-secondary">I can create something specific to your business, brand, or idea.</p>
+            <h3 className="font-display text-2xl font-medium tracking-tight">{t("likeWhat")}</h3>
+            <p className="mt-1 text-sm text-text-secondary">{t("createSpecific")}</p>
           </div>
-          <Button href="#contact" variant="primary" showArrow>Let's Build Yours</Button>
+          <Button href="#contact" variant="primary" showArrow>{t("buildYours")}</Button>
         </div>
       </div>
     </section>

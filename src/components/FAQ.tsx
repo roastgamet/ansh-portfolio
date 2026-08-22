@@ -2,46 +2,25 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import SectionHeading from "./SectionHeading";
-import { formatPrice, STARTING_PRICE } from "../lib/site";
+import { useLocalization } from "../i18n";
 
-const faqs = [
-  {
-    q: "I don't know exactly what I want. Can you help?",
-    a: "Yes — that's normal. We'll talk through what you're trying to achieve, I'll show you some directions, and we'll figure out the details together.",
-  },
-  {
-    q: "How much does a website cost?",
-    a: `Projects start at ${formatPrice(STARTING_PRICE)}, with final pricing negotiated based on scope and requirements.`,
-  },
-  {
-    q: "How long will my website take?",
-    a: "Most simple sites take 1–2 weeks. Larger or more custom projects take longer. I'll give you a realistic timeline once I understand the scope.",
-  },
-  {
-    q: "Can I show you another website I like?",
-    a: "Definitely — that's really helpful. Send me links or screenshots of anything you like and I'll use them as a starting point for the design direction.",
-  },
-  {
-    q: "Can you add animations?",
-    a: "Yes. I like using motion where it makes sense — scroll effects, hover interactions, smooth transitions — without overdoing it.",
-  },
-  {
-    q: "Can you help me put the website online?",
-    a: "Yes, I'll help you get it live, including domain setup and hosting if you need guidance there.",
-  },
-  {
-    q: "What happens after I contact you?",
-    a: "I'll reply and ask a few questions about your idea. If it's a good fit, I'll put together a plan and a price before any work starts.",
-  },
-];
+const faqKeys = [
+  ["faq1q", "faq1a"], ["faq2q", "faq2a"], ["faq3q", "faq3a"],
+  ["faq4q", "faq4a"], ["faq5q", "faq5a"], ["faq6q", "faq6a"], ["faq7q", "faq7a"],
+] as const;
 
 export default function FAQ() {
+  const { t, formatPrice } = useLocalization();
   const [open, setOpen] = useState<number | null>(0);
+  const faqs = faqKeys.map(([question, answer]) => ({
+    q: t(question),
+    a: t(answer, { price: formatPrice(30000) }),
+  }));
 
   return (
     <section id="faq" className="section-py bg-surface/40">
       <div className="container-px max-w-3xl mx-auto flex flex-col gap-12">
-        <SectionHeading eyebrow="FAQ" title="Questions You Might Have" />
+        <SectionHeading eyebrow={t("faqEyebrow")} title={t("faqTitle")} />
 
         <div className="flex flex-col gap-3">
           {faqs.map((item, i) => {

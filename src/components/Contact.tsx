@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { CheckCircle2, AlertCircle, Loader2, Copy } from "lucide-react";
 import Button from "./Button";
 import { INSTAGRAM_PROFILE_URL } from "../lib/social";
+import { useLocalization } from "../i18n";
 
 type Status = "idle" | "loading" | "success" | "copy-failed";
 
@@ -42,6 +43,7 @@ function buildInstagramMessage(fields: InquiryFields): string {
 }
 
 export default function Contact() {
+  const { t } = useLocalization();
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
@@ -93,26 +95,25 @@ export default function Contact() {
         >
           <div className="flex flex-col gap-4">
             <span className="font-mono text-xs tracking-widest uppercase text-accent">
-              Contact
+              {t("contactEyebrow")}
             </span>
             <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight">
-              Have an idea? Tell me about it.
+              {t("contactTitle")}
             </h2>
             <p className="text-text-secondary text-lg leading-relaxed">
-              You don't need a perfect plan. Just tell me what you're
-              thinking and we can figure out the rest.
+              {t("contactDescription")}
             </p>
           </div>
 
           <div className="flex flex-col gap-3">
-            <span className="text-sm text-text-muted">Prefer messaging?</span>
+            <span className="text-sm text-text-muted">{t("preferMessaging")}</span>
             <a
               href={"https://ig.me/m/bui.ltbyansh"}
               target="_blank"
               rel="noopener noreferrer"
               className="flex flex-col gap-0.5 rounded-md border border-border bg-surface px-4 py-3 w-fit hover:border-accent/40 transition-colors"
             >
-              <span className="text-xs text-text-muted">Instagram</span>
+              <span className="text-xs text-text-muted">{t("instagram")}</span>
               <span className="text-sm text-text-primary font-mono truncate">
                 @{"bui.ltbyansh"}
               </span>
@@ -141,12 +142,9 @@ export default function Contact() {
                   <CheckCircle2 size={36} className="text-success" />
                   <div>
                       <h3 className="font-display font-semibold text-lg mb-1">
-                        Message copied
+                        {t("messageCopied")}
                     </h3>
-                    <p className="text-text-secondary text-sm">
-                      Opening Instagram… paste your message into the DM and
-                      hit send.
-                    </p>
+                    <p className="text-text-secondary text-sm">{t("openingInstagram")}</p>
                   </div>
                 </>
               ) : (
@@ -155,17 +153,14 @@ export default function Contact() {
                   <div className="flex flex-col gap-3 w-full">
                     <div>
                       <h3 className="font-display font-semibold text-lg mb-1">
-                        Couldn't copy automatically
+                        {t("copyFailed")}
                       </h3>
-                      <p className="text-text-secondary text-sm">
-                        Please copy your message manually below — Instagram
-                        will still open.
-                      </p>
+                      <p className="text-text-secondary text-sm">{t("copyManually")}</p>
                     </div>
                     <textarea
                       readOnly
                       value={message}
-                      aria-label="Your message — copy this manually"
+                      aria-label={t("messageLabel")}
                       rows={6}
                       className={`${fieldBase} text-left font-mono text-xs`}
                       onFocus={(e) => e.currentTarget.select()}
@@ -179,13 +174,13 @@ export default function Contact() {
               <div className="grid sm:grid-cols-2 gap-5">
                 <div className="flex flex-col gap-2">
                   <label htmlFor="name" className="text-sm text-text-secondary">
-                    Name
+                    {t("name")}
                   </label>
                   <input id="name" name="name" type="text" required className={fieldBase} placeholder="Your name" />
                 </div>
                 <div className="flex flex-col gap-2">
                   <label htmlFor="email" className="text-sm text-text-secondary">
-                    Email
+                    {t("email")}
                   </label>
                   <input id="email" name="email" type="email" required className={fieldBase} placeholder="you@email.com" />
                 </div>
@@ -193,29 +188,28 @@ export default function Contact() {
 
               <div className="flex flex-col gap-2">
                 <label htmlFor="type" className="text-sm text-text-secondary">
-                  What kind of website do you need?
+                  {t("websiteType")}
                 </label>
-                <input id="type" name="type" type="text" className={fieldBase} placeholder="e.g. business website, portfolio, landing page" />
+                <input id="type" name="type" type="text" className={fieldBase} placeholder={t("websitePlaceholder")} />
               </div>
 
               <div className="flex flex-col gap-2">
                 <label htmlFor="budget" className="text-sm text-text-secondary">
-                    Budget (optional)
+                    {t("budget")}
                 </label>
-                  <input id="budget" name="budget" type="text" className={fieldBase} placeholder="Optional — a range is fine" />
+                  <input id="budget" name="budget" type="text" className={fieldBase} placeholder={t("budgetPlaceholder")} />
               </div>
 
               <div className="flex flex-col gap-2">
                 <label htmlFor="details" className="text-sm text-text-secondary">
-                  Tell me about your idea
+                  {t("details")}
                 </label>
-                <textarea id="details" name="details" required rows={4} className={fieldBase} placeholder="What are you trying to build?" />
+                <textarea id="details" name="details" required rows={4} className={fieldBase} placeholder={t("detailsPlaceholder")} />
               </div>
 
               <p className="text-xs text-text-muted flex items-center gap-1.5">
                 <Copy size={13} />
-                This copies your message and opens Instagram — you'll paste
-                it into the DM yourself.
+                {t("copyNote")}
               </p>
 
               <Button
@@ -228,10 +222,10 @@ export default function Contact() {
                 {status === "loading" ? (
                   <span className="flex items-center gap-2">
                     <Loader2 size={16} className="animate-spin" />
-                    Sending...
+                    {t("sending")}
                   </span>
                 ) : (
-                  "Send to Instagram"
+                  t("sendInstagram")
                 )}
               </Button>
               <p className="sr-only" aria-live="polite">
